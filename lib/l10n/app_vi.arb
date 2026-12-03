@@ -1,0 +1,326 @@
+{
+  "@@locale": "vi",
+
+  "appName": "TaskFlow",
+  "appTagline": "Không gian làm việc cá nhân thông minh",
+
+  "save": "Lưu",
+  "cancel": "Hủy",
+  "delete": "Xóa",
+  "edit": "Sửa",
+  "add": "Thêm",
+  "close": "Đóng",
+  "confirm": "Xác nhận",
+  "search": "Tìm kiếm",
+  "all": "Tất cả",
+  "today": "Hôm nay",
+  "tomorrow": "Ngày mai",
+  "upcoming": "Sắp tới",
+  "overdue": "Quá hạn",
+  "completed": "Đã hoàn thành",
+  "none": "Không",
+  "minutes": "phút",
+  "hours": "giờ",
+  "tasks": "công việc",
+  "projects": "dự án",
+  "noData": "Chưa có dữ liệu",
+  "seeAll": "Xem tất cả",
+  "logout": "Đăng xuất",
+  "optional": "Không bắt buộc",
+  "percent": "{value}%",
+  "@percent": {
+    "placeholders": {
+      "value": { "type": "String" }
+    }
+  },
+  "minuteValue": "{count} phút",
+  "@minuteValue": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "hourMinuteValue": "{hours} giờ {minutes} phút",
+  "@hourMinuteValue": {
+    "placeholders": {
+      "hours": { "type": "int" },
+      "minutes": { "type": "int" }
+    }
+  },
+  "taskCountLabel": "{count, plural, =0{Không có công việc} other{{count} công việc}}",
+  "@taskCountLabel": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+
+  "noteCountLabel": "{count, plural, =0{Chưa có ghi chú} other{{count} ghi chú}}",
+  "@noteCountLabel": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "unreadLabel": "{count, plural, =0{Không có thông báo mới} other{{count} chưa đọc}}",
+  "@unreadLabel": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+
+  "loginTitle": "Hoàn thành việc, một cách nhẹ nhàng",
+  "loginSubtitle": "Lên kế hoạch cho ngày mới, tập trung với Pomodoro và theo dõi năng suất của bạn trên mọi thiết bị.",
+  "continueWithGoogle": "Tiếp tục với Google",
+  "continueAsGuest": "Trải nghiệm bản demo",
+  "demoNotice": "Chế độ demo: dữ liệu chỉ lưu trên thiết bị này. Kết nối Firebase sau để đồng bộ thật.",
+  "loginFeatureSync": "Đồng bộ web và điện thoại",
+  "loginFeatureOffline": "Dùng được khi offline",
+  "loginFeatureAnalytics": "Thống kê năng suất",
+
+  "navDashboard": "Tổng quan",
+  "navTasks": "Công việc",
+  "navProjects": "Dự án",
+  "navKanban": "Bảng Kanban",
+  "navCalendar": "Lịch",
+  "navPomodoro": "Pomodoro",
+  "navAnalytics": "Thống kê",
+  "navNotes": "Ghi chú",
+  "navNotifications": "Thông báo",
+  "navSettings": "Cài đặt",
+  "navSearch": "Tìm kiếm",
+  "more": "Thêm",
+
+  "greetingMorning": "Chào buổi sáng, {name}",
+  "@greetingMorning": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "greetingAfternoon": "Chào buổi chiều, {name}",
+  "@greetingAfternoon": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "greetingEvening": "Chào buổi tối, {name}",
+  "@greetingEvening": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "dashboardSubtitle": "{count, plural, =0{Hôm nay bạn không có việc nào} other{Hôm nay bạn có {count} công việc}}",
+  "@dashboardSubtitle": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "statTodayTasks": "Việc hôm nay",
+  "statCompleted": "Đã xong",
+  "statInProgress": "Đang làm",
+  "statOverdue": "Quá hạn",
+  "statCompletionRate": "Tỷ lệ hôm nay",
+  "statFocusTime": "Thời gian tập trung",
+  "statActiveProjects": "Dự án đang làm",
+  "statDueSoon": "Sắp đến hạn",
+  "weeklyPerformance": "Hiệu suất 7 ngày",
+  "priorityTasks": "Việc cần ưu tiên",
+  "activeProjects": "Dự án đang thực hiện",
+  "nothingDue": "Hôm nay không có gì gấp. Thư giãn nhé.",
+  "todayProgress": "Tiến độ hôm nay",
+
+  "myTasks": "Công việc của tôi",
+  "newTask": "Thêm công việc",
+  "editTask": "Sửa công việc",
+  "taskTitle": "Tên công việc",
+  "taskDescription": "Mô tả",
+  "project": "Dự án",
+  "startDate": "Ngày bắt đầu",
+  "dueDate": "Hạn hoàn thành",
+  "priority": "Độ ưu tiên",
+  "status": "Trạng thái",
+  "progress": "Tiến độ",
+  "labels": "Nhãn",
+  "reminder": "Nhắc nhở",
+  "attachment": "Tệp đính kèm",
+  "recurrence": "Lặp lại",
+  "subtasks": "Công việc con",
+  "addSubtask": "Thêm việc con",
+  "subtaskHint": "Tên việc con",
+  "deleteTaskConfirm": "Xóa công việc này? Không thể hoàn tác.",
+  "taskSaved": "Đã lưu công việc",
+  "taskDeleted": "Đã xóa công việc",
+  "filterToday": "Hôm nay",
+  "filterTomorrow": "Ngày mai",
+  "filterUpcoming": "Sắp tới",
+  "filterOverdue": "Quá hạn",
+  "filterCompleted": "Đã xong",
+  "searchTasks": "Tìm công việc",
+  "noTasks": "Chưa có công việc",
+  "noTasksHint": "Tạo công việc đầu tiên để bắt đầu.",
+  "titleRequired": "Vui lòng nhập tên công việc",
+  "noReminder": "Không nhắc",
+  "reminderLead": "Trước {count} phút",
+  "@reminderLead": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+
+  "priorityLow": "Thấp",
+  "priorityMedium": "Trung bình",
+  "priorityHigh": "Cao",
+  "statusTodo": "Cần làm",
+  "statusInProgress": "Đang làm",
+  "statusReview": "Kiểm tra",
+  "statusDone": "Hoàn thành",
+  "recurrenceNone": "Không lặp",
+  "recurrenceDaily": "Hằng ngày",
+  "recurrenceWeekly": "Hằng tuần",
+  "recurrenceMonthly": "Hằng tháng",
+
+  "projectsTitle": "Dự án",
+  "newProject": "Thêm dự án",
+  "projectName": "Tên dự án",
+  "projectDescription": "Mô tả ngắn",
+  "projectColor": "Màu sắc",
+  "projectDeadline": "Hạn dự án",
+  "projectProgress": "Tiến độ",
+  "projectTaskCount": "{done}/{total} công việc",
+  "@projectTaskCount": {
+    "placeholders": {
+      "done": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "noProjects": "Chưa có dự án",
+  "noProjectsHint": "Gom các công việc liên quan vào một dự án.",
+  "projectTasks": "Công việc trong dự án",
+  "deleteProjectConfirm": "Xóa dự án này? Các công việc bên trong vẫn được giữ lại.",
+  "projectCreated": "Đã tạo dự án",
+
+  "kanbanTitle": "Bảng Kanban",
+  "kanbanHint": "Kéo thẻ sang cột khác để cập nhật trạng thái.",
+  "columnTodo": "Cần làm",
+  "columnInProgress": "Đang làm",
+  "columnReview": "Kiểm tra",
+  "columnDone": "Hoàn thành",
+
+  "calendarTitle": "Lịch",
+  "calendarDay": "Ngày",
+  "calendarWeek": "Tuần",
+  "calendarMonth": "Tháng",
+  "noTasksThisDay": "Ngày này chưa có công việc",
+  "addTaskForDay": "Thêm công việc cho ngày này",
+
+  "pomodoroTitle": "Pomodoro",
+  "focusMode": "Tập trung",
+  "shortBreak": "Nghỉ ngắn",
+  "longBreak": "Nghỉ dài",
+  "start": "Bắt đầu",
+  "pause": "Tạm dừng",
+  "resume": "Tiếp tục",
+  "reset": "Đặt lại",
+  "skip": "Bỏ qua",
+  "selectTask": "Đang làm việc",
+  "noTaskSelected": "Chưa chọn công việc",
+  "sessionComplete": "Hết phiên tập trung!",
+  "focusHistory": "Phiên gần đây",
+  "todayFocus": "Hôm nay đã tập trung",
+  "sessionsCount": "{count} phiên",
+  "@sessionsCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "pomodoroHint": "Chọn một công việc, bật đồng hồ và đặt điện thoại xuống.",
+
+  "analyticsTitle": "Thống kê",
+  "completionRate": "Tỷ lệ hoàn thành",
+  "completedPerDay": "Việc hoàn thành theo ngày",
+  "focusTimeChart": "Thời gian tập trung",
+  "projectPerformance": "Hiệu suất theo dự án",
+  "overdueRate": "Tỷ lệ quá hạn",
+  "heatmap": "Bản đồ năng suất",
+  "streak": "Chuỗi ngày",
+  "streakDays": "{count, plural, =0{Chưa có chuỗi} other{{count} ngày}}",
+  "@streakDays": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "totalFocus": "Tổng tập trung",
+  "thisWeek": "Tuần này",
+  "last7Days": "7 ngày gần đây",
+
+  "notesTitle": "Ghi chú",
+  "newNote": "Thêm ghi chú",
+  "noteTitle": "Tiêu đề",
+  "noteContent": "Viết gì đó...",
+  "pin": "Ghim",
+  "unpin": "Bỏ ghim",
+  "noNotes": "Chưa có ghi chú",
+  "noNotesHint": "Ghi lại ý tưởng trước khi nó biến mất.",
+  "deleteNoteConfirm": "Xóa ghi chú này?",
+  "pinned": "Đã ghim",
+  "others": "Khác",
+
+  "notificationsTitle": "Thông báo",
+  "markAllRead": "Đánh dấu đã đọc",
+  "noNotifications": "Bạn đã xem hết thông báo",
+  "noNotificationsHint": "Nhắc hạn và Pomodoro sẽ xuất hiện ở đây.",
+  "notifDeadlineTitle": "Sắp đến hạn",
+  "notifOverdueTitle": "Công việc quá hạn",
+  "notifPomodoroTitle": "Hết phiên tập trung",
+  "notifPomodoroBody": "Nghỉ một chút nhé. Bạn vừa tập trung {minutes} phút.",
+  "@notifPomodoroBody": {
+    "placeholders": {
+      "minutes": { "type": "int" }
+    }
+  },
+  "notifDeadlineBody": "\"{title}\" sẽ đến hạn trong {minutes} phút.",
+  "@notifDeadlineBody": {
+    "placeholders": {
+      "title": { "type": "String" },
+      "minutes": { "type": "int" }
+    }
+  },
+  "notifOverdueBody": "\"{title}\" đã quá hạn.",
+  "@notifOverdueBody": {
+    "placeholders": {
+      "title": { "type": "String" }
+    }
+  },
+
+  "settingsTitle": "Cài đặt",
+  "profile": "Hồ sơ",
+  "accountName": "Tên hiển thị",
+  "accountEmail": "Email",
+  "appearance": "Giao diện",
+  "themeMode": "Chủ đề",
+  "themeSystem": "Theo hệ thống",
+  "themeLight": "Sáng",
+  "themeDark": "Tối",
+  "language": "Ngôn ngữ",
+  "languageVi": "Tiếng Việt",
+  "languageEn": "English",
+  "notificationsSection": "Thông báo",
+  "enableNotifications": "Bật nhắc nhở",
+  "pomodoroSettings": "Thời lượng Pomodoro",
+  "focusDuration": "Tập trung",
+  "shortBreakDuration": "Nghỉ ngắn",
+  "longBreakDuration": "Nghỉ dài",
+  "about": "Giới thiệu",
+  "version": "Phiên bản",
+  "dataSection": "Dữ liệu",
+  "resetData": "Đặt lại dữ liệu demo",
+  "resetDataConfirm": "Đặt lại toàn bộ dữ liệu về nội dung demo?",
+  "signOutConfirm": "Đăng xuất khỏi TaskFlow?",
+  "settingsSaved": "Đã lưu cài đặt",
+  "biometric": "Khóa bằng vân tay",
+  "eisenhower": "Ma trận Eisenhower",
+
+  "searchHint": "Tìm công việc, dự án, ghi chú",
+  "searchEmpty": "Không tìm thấy kết quả",
+  "sectionTasks": "Công việc",
+  "sectionProjects": "Dự án",
+  "sectionNotes": "Ghi chú",
+  "quickAdd": "Thêm nhanh"
+}

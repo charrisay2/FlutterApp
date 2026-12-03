@@ -1,0 +1,326 @@
+{
+  "@@locale": "en",
+
+  "appName": "TaskFlow",
+  "appTagline": "Smart Personal Workspace",
+
+  "save": "Save",
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "edit": "Edit",
+  "add": "Add",
+  "close": "Close",
+  "confirm": "Confirm",
+  "search": "Search",
+  "all": "All",
+  "today": "Today",
+  "tomorrow": "Tomorrow",
+  "upcoming": "Upcoming",
+  "overdue": "Overdue",
+  "completed": "Completed",
+  "none": "None",
+  "minutes": "min",
+  "hours": "h",
+  "tasks": "tasks",
+  "projects": "projects",
+  "noData": "No data yet",
+  "seeAll": "See all",
+  "logout": "Sign out",
+  "optional": "Optional",
+  "percent": "{value}%",
+  "@percent": {
+    "placeholders": {
+      "value": { "type": "String" }
+    }
+  },
+  "minuteValue": "{count} min",
+  "@minuteValue": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "hourMinuteValue": "{hours}h {minutes}m",
+  "@hourMinuteValue": {
+    "placeholders": {
+      "hours": { "type": "int" },
+      "minutes": { "type": "int" }
+    }
+  },
+  "taskCountLabel": "{count, plural, =0{No tasks} =1{1 task} other{{count} tasks}}",
+  "@taskCountLabel": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+
+  "noteCountLabel": "{count, plural, =0{No notes} =1{1 note} other{{count} notes}}",
+  "@noteCountLabel": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "unreadLabel": "{count, plural, =0{Nothing unread} =1{1 unread} other{{count} unread}}",
+  "@unreadLabel": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+
+  "loginTitle": "Get things done, calmly",
+  "loginSubtitle": "Plan your day, focus with Pomodoro, and watch your productivity grow on every device.",
+  "continueWithGoogle": "Continue with Google",
+  "continueAsGuest": "Explore the demo",
+  "demoNotice": "Demo mode: your data is stored on this device only. Connect Firebase later for real cloud sync.",
+  "loginFeatureSync": "Sync between web and mobile",
+  "loginFeatureOffline": "Works offline",
+  "loginFeatureAnalytics": "Productivity analytics",
+
+  "navDashboard": "Dashboard",
+  "navTasks": "My Tasks",
+  "navProjects": "Projects",
+  "navKanban": "Kanban Board",
+  "navCalendar": "Calendar",
+  "navPomodoro": "Pomodoro",
+  "navAnalytics": "Analytics",
+  "navNotes": "Notes",
+  "navNotifications": "Notifications",
+  "navSettings": "Settings",
+  "navSearch": "Search",
+  "more": "More",
+
+  "greetingMorning": "Good morning, {name}",
+  "@greetingMorning": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "greetingAfternoon": "Good afternoon, {name}",
+  "@greetingAfternoon": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "greetingEvening": "Good evening, {name}",
+  "@greetingEvening": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "dashboardSubtitle": "You have {count, plural, =0{nothing scheduled} =1{1 task today} other{{count} tasks today}}",
+  "@dashboardSubtitle": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "statTodayTasks": "Today's tasks",
+  "statCompleted": "Completed",
+  "statInProgress": "In progress",
+  "statOverdue": "Overdue",
+  "statCompletionRate": "Today's completion",
+  "statFocusTime": "Focus time",
+  "statActiveProjects": "Active projects",
+  "statDueSoon": "Due soon",
+  "weeklyPerformance": "7-day performance",
+  "priorityTasks": "Priority tasks",
+  "activeProjects": "Active projects",
+  "nothingDue": "Nothing due today. Enjoy the calm.",
+  "todayProgress": "Today's progress",
+
+  "myTasks": "My Tasks",
+  "newTask": "New task",
+  "editTask": "Edit task",
+  "taskTitle": "Task name",
+  "taskDescription": "Description",
+  "project": "Project",
+  "startDate": "Start date",
+  "dueDate": "Due date",
+  "priority": "Priority",
+  "status": "Status",
+  "progress": "Progress",
+  "labels": "Labels",
+  "reminder": "Reminder",
+  "attachment": "Attachment",
+  "recurrence": "Repeats",
+  "subtasks": "Subtasks",
+  "addSubtask": "Add subtask",
+  "subtaskHint": "Subtask name",
+  "deleteTaskConfirm": "Delete this task? This cannot be undone.",
+  "taskSaved": "Task saved",
+  "taskDeleted": "Task deleted",
+  "filterToday": "Today",
+  "filterTomorrow": "Tomorrow",
+  "filterUpcoming": "Upcoming",
+  "filterOverdue": "Overdue",
+  "filterCompleted": "Completed",
+  "searchTasks": "Search tasks",
+  "noTasks": "No tasks here",
+  "noTasksHint": "Create a task to get started.",
+  "titleRequired": "Please enter a task name",
+  "noReminder": "No reminder",
+  "reminderLead": "{count} min before",
+  "@reminderLead": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+
+  "priorityLow": "Low",
+  "priorityMedium": "Medium",
+  "priorityHigh": "High",
+  "statusTodo": "To do",
+  "statusInProgress": "In progress",
+  "statusReview": "Review",
+  "statusDone": "Done",
+  "recurrenceNone": "Never",
+  "recurrenceDaily": "Daily",
+  "recurrenceWeekly": "Weekly",
+  "recurrenceMonthly": "Monthly",
+
+  "projectsTitle": "Projects",
+  "newProject": "New project",
+  "projectName": "Project name",
+  "projectDescription": "Short description",
+  "projectColor": "Color",
+  "projectDeadline": "Deadline",
+  "projectProgress": "Progress",
+  "projectTaskCount": "{done}/{total} tasks",
+  "@projectTaskCount": {
+    "placeholders": {
+      "done": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "noProjects": "No projects yet",
+  "noProjectsHint": "Group related tasks into a project.",
+  "projectTasks": "Tasks in this project",
+  "deleteProjectConfirm": "Delete this project? Its tasks will stay, but without a project.",
+  "projectCreated": "Project created",
+
+  "kanbanTitle": "Kanban Board",
+  "kanbanHint": "Drag a card to another column to update its status.",
+  "columnTodo": "To Do",
+  "columnInProgress": "In Progress",
+  "columnReview": "Review",
+  "columnDone": "Done",
+
+  "calendarTitle": "Calendar",
+  "calendarDay": "Day",
+  "calendarWeek": "Week",
+  "calendarMonth": "Month",
+  "noTasksThisDay": "No tasks on this day",
+  "addTaskForDay": "Add a task for this day",
+
+  "pomodoroTitle": "Pomodoro",
+  "focusMode": "Focus",
+  "shortBreak": "Short break",
+  "longBreak": "Long break",
+  "start": "Start",
+  "pause": "Pause",
+  "resume": "Resume",
+  "reset": "Reset",
+  "skip": "Skip",
+  "selectTask": "Working on",
+  "noTaskSelected": "No task selected",
+  "sessionComplete": "Session complete!",
+  "focusHistory": "Recent sessions",
+  "todayFocus": "Focused today",
+  "sessionsCount": "{count} sessions",
+  "@sessionsCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "pomodoroHint": "Pick a task, start the timer, and keep your phone down.",
+
+  "analyticsTitle": "Analytics",
+  "completionRate": "Completion rate",
+  "completedPerDay": "Completed per day",
+  "focusTimeChart": "Focus time",
+  "projectPerformance": "Performance by project",
+  "overdueRate": "Overdue rate",
+  "heatmap": "Productivity heatmap",
+  "streak": "Streak",
+  "streakDays": "{count, plural, =0{No streak} =1{1 day} other{{count} days}}",
+  "@streakDays": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "totalFocus": "Total focus",
+  "thisWeek": "This week",
+  "last7Days": "Last 7 days",
+
+  "notesTitle": "Notes",
+  "newNote": "New note",
+  "noteTitle": "Title",
+  "noteContent": "Write something...",
+  "pin": "Pin",
+  "unpin": "Unpin",
+  "noNotes": "No notes yet",
+  "noNotesHint": "Capture an idea before it disappears.",
+  "deleteNoteConfirm": "Delete this note?",
+  "pinned": "Pinned",
+  "others": "Others",
+
+  "notificationsTitle": "Notifications",
+  "markAllRead": "Mark all as read",
+  "noNotifications": "You are all caught up",
+  "noNotificationsHint": "Deadline and Pomodoro alerts will show up here.",
+  "notifDeadlineTitle": "Deadline approaching",
+  "notifOverdueTitle": "Task overdue",
+  "notifPomodoroTitle": "Focus session finished",
+  "notifPomodoroBody": "Time for a break. You just focused for {minutes} minutes.",
+  "@notifPomodoroBody": {
+    "placeholders": {
+      "minutes": { "type": "int" }
+    }
+  },
+  "notifDeadlineBody": "\"{title}\" is due in {minutes} minutes.",
+  "@notifDeadlineBody": {
+    "placeholders": {
+      "title": { "type": "String" },
+      "minutes": { "type": "int" }
+    }
+  },
+  "notifOverdueBody": "\"{title}\" is past its due date.",
+  "@notifOverdueBody": {
+    "placeholders": {
+      "title": { "type": "String" }
+    }
+  },
+
+  "settingsTitle": "Settings",
+  "profile": "Profile",
+  "accountName": "Display name",
+  "accountEmail": "Email",
+  "appearance": "Appearance",
+  "themeMode": "Theme",
+  "themeSystem": "System",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "language": "Language",
+  "languageVi": "Tiếng Việt",
+  "languageEn": "English",
+  "notificationsSection": "Notifications",
+  "enableNotifications": "Enable reminders",
+  "pomodoroSettings": "Pomodoro durations",
+  "focusDuration": "Focus",
+  "shortBreakDuration": "Short break",
+  "longBreakDuration": "Long break",
+  "about": "About",
+  "version": "Version",
+  "dataSection": "Data",
+  "resetData": "Reset demo data",
+  "resetDataConfirm": "Reset all local data back to the demo content?",
+  "signOutConfirm": "Sign out of TaskFlow?",
+  "settingsSaved": "Settings saved",
+  "biometric": "Biometric lock",
+  "eisenhower": "Eisenhower Matrix",
+
+  "searchHint": "Search tasks, projects, notes",
+  "searchEmpty": "Nothing matched your search",
+  "sectionTasks": "Tasks",
+  "sectionProjects": "Projects",
+  "sectionNotes": "Notes",
+  "quickAdd": "Quick add"
+}
