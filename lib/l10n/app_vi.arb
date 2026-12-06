@@ -66,6 +66,27 @@
     }
   },
 
+  "signInFailedTitle": "Đăng nhập thất bại",
+  "signInCancelledTitle": "Đã huỷ đăng nhập",
+  "signInCancelledBody": "Bạn có thể thử lại bất cứ lúc nào.",
+  "tryAgain": "Thử lại",
+  "cloudBadge": "Đã kết nối Firebase",
+  "demoBadge": "Chế độ demo",
+  "firebaseSetupTitle": "Chưa cấu hình Firebase",
+  "cloudNotice": "Đã kết nối Firebase. Công việc của bạn đồng bộ giữa web và điện thoại theo thời gian thực.",
+  "firebaseSetupBody": "Chạy `flutterfire configure` trong thư mục dự án rồi khởi động lại app. Trong lúc đó TaskFlow chạy bằng bộ nhớ cục bộ.",
+
+  "noteSticker": "Sticker",
+  "noteStickerHint": "Chạm để dán sticker lên ghi chú",
+  "notePhoto": "Ảnh",
+  "notePhotoHint": "Thêm một tấm ảnh cho dễ thương",
+  "pickPhoto": "Chọn ảnh",
+  "changePhoto": "Đổi ảnh",
+  "removePhoto": "Xoá ảnh",
+  "photoTooLarge": "Ảnh hơi nặng (tối đa 600 KB). Chọn ảnh nhỏ hơn nhé.",
+  "pickPhotoFailed": "Không chọn được ảnh. Thử lại nhé.",
+
+  "cloudSync": "Đồng bộ đám mây",
   "loginTitle": "Hoàn thành việc, một cách nhẹ nhàng",
   "loginSubtitle": "Lên kế hoạch cho ngày mới, tập trung với Pomodoro và theo dõi năng suất của bạn trên mọi thiết bị.",
   "continueWithGoogle": "Tiếp tục với Google",

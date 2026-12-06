@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../data/firebase/firestore_seeder.dart';
 import '../../data/providers.dart';
 import '../../domain/models/user_settings.dart';
+import '../auth/auth_view_model.dart';
 import '../focus/focus_view_model.dart';
 import '../notes/notes_view_model.dart';
 import '../notifications/notifications_view_model.dart';
@@ -12,7 +14,21 @@ import '../tasks/tasks_view_model.dart';
 /// Owns the theme mode, locale and notification/Pomodoro preferences.
 class SettingsViewModel extends Notifier<UserSettings> {
   @override
-  UserSettings build() => ref.read(settingsRepositoryProvider).read();
+  UserSettings build() {
+    final repository = ref.watch(settingsRepositoryProvider);
+
+    var alive = true;
+    final subscription = repository.watch().listen((settings) {
+      if (!alive) return;
+      state = settings;
+    });
+    ref.onDispose(() {
+      alive = false;
+      subscription.cancel();
+    });
+
+    return repository.read();
+  }
 
   Future<void> _save(UserSettings next) async {
     await ref.read(settingsRepositoryProvider).save(next);
@@ -46,14 +62,25 @@ class SettingsViewModel extends Notifier<UserSettings> {
   Future<void> setProfile({String? displayName, String? email}) =>
       _save(state.copyWith(displayName: displayName, email: email));
 
-  /// Wipes local data, reseeds the demo dataset and refreshes every ViewModel.
+  /// Wipes the current account (local or Firestore), reseeds the demo dataset
+  /// and refreshes every ViewModel.
   Future<void> resetDemoData() async {
-    await ref.read(localStoreProvider).resetAll();
+    final uid = ref.read(currentUidProvider);
+    if (uid != null && ref.read(isCloudProvider)) {
+      await FirestoreSeeder.wipeUserData(uid);
+      final user = ref.read(authViewModelProvider);
+      if (user != null) {
+        await FirestoreSeeder.ensureUserData(user);
+      }
+    } else {
+      await ref.read(localStoreProvider).resetAll();
+    }
     ref.invalidate(tasksViewModelProvider);
     ref.invalidate(projectsViewModelProvider);
     ref.invalidate(notesViewModelProvider);
     ref.invalidate(notificationsViewModelProvider);
     ref.invalidate(focusViewModelProvider);
+    ref.invalidate(settingsViewModelProvider);
   }
 }
 

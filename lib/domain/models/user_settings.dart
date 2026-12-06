@@ -45,8 +45,8 @@ class AppUser {
 /// All user preferences, persisted as a single document.
 class UserSettings {
   const UserSettings({
-    this.displayName = 'Minh Anh',
-    this.email = 'minhanh@taskflow.app',
+    this.displayName = 'Nguyễn Phú Quốc',
+    this.email = 'phuquoc@taskflow.app',
     this.themeMode = ThemeMode.system,
     this.localeCode = 'vi',
     this.notificationsEnabled = true,
@@ -120,8 +120,8 @@ class UserSettings {
   };
 
   factory UserSettings.fromJson(Map<String, dynamic> json) => UserSettings(
-    displayName: json['displayName'] as String? ?? 'Minh Anh',
-    email: json['email'] as String? ?? 'minhanh@taskflow.app',
+    displayName: json['displayName'] as String? ?? 'Nguyễn Phú Quốc',
+    email: json['email'] as String? ?? 'phuquoc@taskflow.app',
     themeMode: themeModeFromId(json['themeMode'] as String?),
     localeCode: json['localeCode'] as String? ?? 'vi',
     notificationsEnabled: json['notificationsEnabled'] as bool? ?? true,

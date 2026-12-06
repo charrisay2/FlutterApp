@@ -8,7 +8,21 @@ import '../tasks/tasks_view_model.dart';
 /// Projects plus their computed progress.
 class ProjectsViewModel extends Notifier<List<Project>> {
   @override
-  List<Project> build() => ref.read(projectRepositoryProvider).readAll();
+  List<Project> build() {
+    final repository = ref.watch(projectRepositoryProvider);
+
+    var alive = true;
+    final subscription = repository.watch().listen((items) {
+      if (!alive) return;
+      state = items;
+    });
+    ref.onDispose(() {
+      alive = false;
+      subscription.cancel();
+    });
+
+    return repository.readAll();
+  }
 
   Future<void> save(Project project) async {
     await ref.read(projectRepositoryProvider).upsert(project);

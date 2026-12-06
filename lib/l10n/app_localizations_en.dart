@@ -136,6 +136,66 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get signInFailedTitle => 'Sign-in failed';
+
+  @override
+  String get signInCancelledTitle => 'Sign-in cancelled';
+
+  @override
+  String get signInCancelledBody => 'You can try again at any time.';
+
+  @override
+  String get tryAgain => 'Try again';
+
+  @override
+  String get cloudBadge => 'Firebase connected';
+
+  @override
+  String get demoBadge => 'Demo mode';
+
+  @override
+  String get firebaseSetupTitle => 'Firebase is not configured';
+
+  @override
+  String get cloudNotice =>
+      'Firebase is connected. Your tasks sync between web and phone in realtime.';
+
+  @override
+  String get firebaseSetupBody =>
+      'Run `flutterfire configure` in the project folder, then restart the app. Until then TaskFlow runs on local storage.';
+
+  @override
+  String get noteSticker => 'Sticker';
+
+  @override
+  String get noteStickerHint => 'Tap one to stick it on the note';
+
+  @override
+  String get notePhoto => 'Photo';
+
+  @override
+  String get notePhotoHint => 'Add a picture to make it cuter';
+
+  @override
+  String get pickPhoto => 'Choose photo';
+
+  @override
+  String get changePhoto => 'Change photo';
+
+  @override
+  String get removePhoto => 'Remove photo';
+
+  @override
+  String get photoTooLarge =>
+      'That photo is too large (max 600 KB). Try a smaller one.';
+
+  @override
+  String get pickPhotoFailed => 'Could not pick the photo. Please try again.';
+
+  @override
+  String get cloudSync => 'Cloud sync';
+
+  @override
   String get loginTitle => 'Get things done, calmly';
 
   @override

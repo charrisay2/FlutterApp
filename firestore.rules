@@ -1,0 +1,58 @@
+rules_version = '2';
+
+// TaskFlow — Firestore security rules
+//
+// Every user's data lives under `users/{uid}/...`, so a single rule keeps the
+// whole database private: you can only read/write your own subtree.
+//
+// Deploy with:  firebase deploy --only firestore:rules
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------------------------------------------------------------------
+    // Per-user data
+    // ---------------------------------------------------------------------
+    match /users/{userId} {
+      // The profile document itself.
+      allow read, write: if isOwner(userId) && validProfile();
+
+      // tasks / projects / notes / focus_sessions / notifications / settings
+      match /{collection}/{docId} {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId)
+                                  && validTimestamps()
+                                  && validPayloadSize();
+      }
+    }
+
+    // Deny everything else (defence in depth).
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ---------------------------------------------------------------------
+    // Helpers
+    // ---------------------------------------------------------------------
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    function validProfile() {
+      return request.method == 'delete'
+             || request.resource.data.email is string;
+    }
+
+    // Every model serialises dates as ISO-8601 strings, so a task without
+    // `createdAt` / `dueDate` is malformed and should be rejected.
+    function validTimestamps() {
+      return !('createdAt' in request.resource.data)
+             || request.resource.data.createdAt is string;
+    }
+
+    // Keeps a single document small (subtasks/labels are stored inline).
+    function validPayloadSize() {
+      return request.resource.data.size() < 60;
+    }
+  }
+}

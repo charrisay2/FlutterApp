@@ -66,20 +66,35 @@ class FocusViewModel extends Notifier<FocusState> {
       _timer?.cancel();
       _timer = null;
     });
-    final settings = ref.read(settingsRepositoryProvider).read();
+
+    final repository = ref.watch(focusRepositoryProvider);
+    var alive = true;
+    final subscription = repository.watch().listen((items) {
+      if (!alive) return;
+      state = state.copyWith(sessions: _sort(items));
+    });
+    ref.onDispose(() {
+      alive = false;
+      subscription.cancel();
+    });
+
+    final settings = ref.watch(settingsRepositoryProvider).read();
     final minutes = settings.focusMinutes;
     return FocusState(
-      sessions: _loadSessions(),
+      sessions: _sort(repository.readAll()),
       totalSeconds: minutes * 60,
       remainingSeconds: minutes * 60,
     );
   }
 
-  List<FocusSession> _loadSessions() {
-    final items = [...ref.read(focusRepositoryProvider).readAll()];
-    items.sort((a, b) => b.startedAt.compareTo(a.startedAt));
-    return items;
+  List<FocusSession> _sort(List<FocusSession> items) {
+    final copy = [...items];
+    copy.sort((a, b) => b.startedAt.compareTo(a.startedAt));
+    return copy;
   }
+
+  List<FocusSession> _loadSessions() =>
+      _sort(ref.read(focusRepositoryProvider).readAll());
 
   int _minutesFor(FocusSessionType mode) {
     final settings = ref.read(settingsRepositoryProvider).read();

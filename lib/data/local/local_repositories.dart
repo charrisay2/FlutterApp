@@ -277,8 +277,8 @@ class LocalAuthRepository implements AuthRepository {
         existing ??
         const AppUser(
           id: 'demo-user',
-          displayName: 'Minh Anh',
-          email: 'minhanh@taskflow.app',
+          displayName: 'Nguyễn Phú Quốc',
+          email: 'phuquoc@taskflow.app',
         );
     await _store.writeMap(LocalStore.userKey, user.toJson());
     _controller.add(user);

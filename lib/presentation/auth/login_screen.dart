@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../data/providers.dart';
+import '../../domain/auth_errors.dart';
 import '../../l10n/app_localizations.dart';
 import '../auth/auth_view_model.dart';
 import '../router/app_routes.dart';
@@ -18,16 +20,55 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   bool _loading = false;
 
   Future<void> _signIn() async {
+    final l10n = AppLocalizations.of(context);
     setState(() => _loading = true);
-    await ref.read(authViewModelProvider.notifier).signInWithGoogle();
-    if (!mounted) return;
-    setState(() => _loading = false);
-    context.go(const DashboardRoute().location);
+    try {
+      await ref.read(authViewModelProvider.notifier).signInWithGoogle();
+      if (!mounted) return;
+      context.go(const DashboardRoute().location);
+    } on SignInCancelledException {
+      if (!mounted) return;
+      _showMessage(l10n.signInCancelledTitle, l10n.signInCancelledBody);
+    } catch (error) {
+      if (!mounted) return;
+      final raw = error.toString();
+      if (raw.contains('popup-closed-by-user') ||
+          raw.contains('cancelled-popup-request') ||
+          raw.contains('canceled')) {
+        _showMessage(l10n.signInCancelledTitle, l10n.signInCancelledBody);
+      } else {
+        _showMessage(l10n.signInFailedTitle, _describe(error));
+      }
+    } finally {
+      if (mounted) setState(() => _loading = false);
+    }
+  }
+
+  String _describe(Object error) {
+    final text = error.toString().replaceFirst('Exception: ', '');
+    return text.length > 320 ? '${text.substring(0, 320)}…' : text;
+  }
+
+  void _showMessage(String title, String body) {
+    showDialog<void>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(title),
+        content: Text(body),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: Text(AppLocalizations.of(context).close),
+          ),
+        ],
+      ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final isCloud = ref.watch(isCloudProvider);
     final width = MediaQuery.sizeOf(context).width;
     final wide = width >= 1040;
 
@@ -52,6 +93,16 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         const Center(child: LogoMark()),
                         const SizedBox(height: 24),
                       ],
+                      Align(
+                        alignment: wide
+                            ? Alignment.centerLeft
+                            : Alignment.center,
+                        child: _BackendBadge(
+                          isCloud: isCloud,
+                          label: isCloud ? l10n.cloudBadge : l10n.demoBadge,
+                        ),
+                      ),
+                      const SizedBox(height: 14),
                       Text(
                         l10n.loginTitle,
                         textAlign: wide ? TextAlign.left : TextAlign.center,
@@ -85,50 +136,110 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                             : const _GoogleGlyph(),
                         label: Text(l10n.continueWithGoogle),
                       ),
-                      const SizedBox(height: 12),
-                      OutlinedButton(
-                        onPressed: _loading ? null : _signIn,
-                        child: Text(l10n.continueAsGuest),
-                      ),
+                      if (!isCloud) ...[
+                        const SizedBox(height: 12),
+                        OutlinedButton(
+                          onPressed: _loading ? null : _signIn,
+                          child: Text(l10n.continueAsGuest),
+                        ),
+                      ],
                       const SizedBox(height: 24),
-                      Container(
-                        padding: const EdgeInsets.all(14),
-                        decoration: BoxDecoration(
-                          color: Theme.of(context)
-                              .colorScheme
-                              .surfaceContainerHighest
-                              .withValues(alpha: 0.5),
-                          borderRadius: BorderRadius.circular(14),
-                        ),
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Icon(
-                              Icons.info_outline,
-                              size: 16,
-                              color: Theme.of(context)
-                                  .colorScheme
-                                  .onSurfaceVariant,
-                            ),
-                            const SizedBox(width: 10),
-                            Expanded(
-                              child: Text(
-                                l10n.demoNotice,
-                                style: Theme.of(context).textTheme.labelSmall
-                                    ?.copyWith(
-                                      color: Theme.of(context)
-                                          .colorScheme
-                                          .onSurfaceVariant,
-                                      height: 1.4,
-                                    ),
-                              ),
-                            ),
-                          ],
-                        ),
+                      _Notice(
+                        icon: isCloud
+                            ? Icons.cloud_done_outlined
+                            : Icons.info_outline,
+                        text: isCloud ? l10n.cloudNotice : l10n.demoNotice,
+                        highlight: isCloud,
                       ),
                     ],
                   ),
                 ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _BackendBadge extends StatelessWidget {
+  const _BackendBadge({required this.isCloud, required this.label});
+
+  final bool isCloud;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final color = isCloud ? const Color(0xFF00B894) : theme.colorScheme.outline;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(999),
+        border: Border.all(color: color.withValues(alpha: 0.35)),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 7,
+            height: 7,
+            decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+          ),
+          const SizedBox(width: 7),
+          Text(
+            label,
+            style: theme.textTheme.labelSmall?.copyWith(
+              color: color,
+              fontWeight: FontWeight.w700,
+              letterSpacing: 0.2,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Notice extends StatelessWidget {
+  const _Notice({
+    required this.icon,
+    required this.text,
+    this.highlight = false,
+  });
+
+  final IconData icon;
+  final String text;
+  final bool highlight;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.5),
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(
+            icon,
+            size: 16,
+            color: highlight
+                ? const Color(0xFF00B894)
+                : theme.colorScheme.onSurfaceVariant,
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              text,
+              style: theme.textTheme.labelSmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+                height: 1.4,
               ),
             ),
           ),

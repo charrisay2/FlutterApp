@@ -66,6 +66,27 @@
     }
   },
 
+  "signInFailedTitle": "Sign-in failed",
+  "signInCancelledTitle": "Sign-in cancelled",
+  "signInCancelledBody": "You can try again at any time.",
+  "tryAgain": "Try again",
+  "cloudBadge": "Firebase connected",
+  "demoBadge": "Demo mode",
+  "firebaseSetupTitle": "Firebase is not configured",
+  "cloudNotice": "Firebase is connected. Your tasks sync between web and phone in realtime.",
+  "firebaseSetupBody": "Run `flutterfire configure` in the project folder, then restart the app. Until then TaskFlow runs on local storage.",
+
+  "noteSticker": "Sticker",
+  "noteStickerHint": "Tap one to stick it on the note",
+  "notePhoto": "Photo",
+  "notePhotoHint": "Add a picture to make it cuter",
+  "pickPhoto": "Choose photo",
+  "changePhoto": "Change photo",
+  "removePhoto": "Remove photo",
+  "photoTooLarge": "That photo is too large (max 600 KB). Try a smaller one.",
+  "pickPhotoFailed": "Could not pick the photo. Please try again.",
+
+  "cloudSync": "Cloud sync",
   "loginTitle": "Get things done, calmly",
   "loginSubtitle": "Plan your day, focus with Pomodoro, and watch your productivity grow on every device.",
   "continueWithGoogle": "Continue with Google",

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
+import '../../data/providers.dart';
 import '../../l10n/app_localizations.dart';
 import '../auth/auth_view_model.dart';
 import '../common/widgets.dart';
@@ -18,6 +19,7 @@ class SettingsScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final settings = ref.watch(settingsViewModelProvider);
+    final status = ref.watch(firebaseStatusProvider);
     final notifier = ref.read(settingsViewModelProvider.notifier);
 
     return SingleChildScrollView(
@@ -202,6 +204,25 @@ class SettingsScreen extends ConsumerWidget {
                     leading: const Icon(Icons.info_outline),
                     title: Text(l10n.appName),
                     subtitle: Text(l10n.appTagline),
+                  ),
+                  const Divider(),
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    leading: Icon(
+                      status.isCloud
+                          ? Icons.cloud_done_outlined
+                          : Icons.cloud_off_outlined,
+                      color: status.isCloud ? const Color(0xFF00B894) : null,
+                    ),
+                    title: Text(l10n.cloudSync),
+                    subtitle: Text(status.label),
+                    trailing: status.isCloud
+                        ? const Icon(
+                            Icons.check_circle,
+                            size: 18,
+                            color: Color(0xFF00B894),
+                          )
+                        : null,
                   ),
                   const Divider(),
                   ListTile(

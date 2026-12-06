@@ -115,3 +115,32 @@ jobs:
         with:
           name: taskflow-apk
           path: taskflow/build/app/outputs/flutter-apk/app-debug.apk
+
+  build-ios:
+    name: Build iOS (no codesign)
+    runs-on: macos-latest
+    needs: analyze-and-test
+    timeout-minutes: 40
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.9'
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        working-directory: taskflow
+        run: flutter pub get
+
+      - name: Install CocoaPods
+        working-directory: taskflow/ios
+        run: pod install
+
+      - name: Build iOS (no codesign)
+        working-directory: taskflow
+        run: flutter build ios --release --no-codesign

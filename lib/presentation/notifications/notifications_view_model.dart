@@ -7,13 +7,30 @@ import '../../domain/models/enums.dart';
 
 class NotificationsViewModel extends Notifier<List<AppNotification>> {
   @override
-  List<AppNotification> build() => _reload();
+  List<AppNotification> build() {
+    final repository = ref.watch(notificationRepositoryProvider);
 
-  List<AppNotification> _reload() {
-    final items = [...ref.read(notificationRepositoryProvider).readAll()];
-    items.sort((a, b) => b.createdAt.compareTo(a.createdAt));
-    return items;
+    var alive = true;
+    final subscription = repository.watch().listen((items) {
+      if (!alive) return;
+      state = _sorted(items);
+    });
+    ref.onDispose(() {
+      alive = false;
+      subscription.cancel();
+    });
+
+    return _sorted(repository.readAll());
   }
+
+  List<AppNotification> _sorted(List<AppNotification> items) {
+    final copy = [...items];
+    copy.sort((a, b) => b.createdAt.compareTo(a.createdAt));
+    return copy;
+  }
+
+  List<AppNotification> _reload() =>
+      _sorted(ref.read(notificationRepositoryProvider).readAll());
 
   Future<void> add({
     required AppNotificationType type,

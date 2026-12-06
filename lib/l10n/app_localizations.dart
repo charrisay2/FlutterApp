@@ -284,6 +284,120 @@ abstract class AppLocalizations {
   /// **'{count, plural, =0{Nothing unread} =1{1 unread} other{{count} unread}}'**
   String unreadLabel(int count);
 
+  /// No description provided for @signInFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in failed'**
+  String get signInFailedTitle;
+
+  /// No description provided for @signInCancelledTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in cancelled'**
+  String get signInCancelledTitle;
+
+  /// No description provided for @signInCancelledBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You can try again at any time.'**
+  String get signInCancelledBody;
+
+  /// No description provided for @tryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get tryAgain;
+
+  /// No description provided for @cloudBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Firebase connected'**
+  String get cloudBadge;
+
+  /// No description provided for @demoBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo mode'**
+  String get demoBadge;
+
+  /// No description provided for @firebaseSetupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Firebase is not configured'**
+  String get firebaseSetupTitle;
+
+  /// No description provided for @cloudNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Firebase is connected. Your tasks sync between web and phone in realtime.'**
+  String get cloudNotice;
+
+  /// No description provided for @firebaseSetupBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Run `flutterfire configure` in the project folder, then restart the app. Until then TaskFlow runs on local storage.'**
+  String get firebaseSetupBody;
+
+  /// No description provided for @noteSticker.
+  ///
+  /// In en, this message translates to:
+  /// **'Sticker'**
+  String get noteSticker;
+
+  /// No description provided for @noteStickerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap one to stick it on the note'**
+  String get noteStickerHint;
+
+  /// No description provided for @notePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo'**
+  String get notePhoto;
+
+  /// No description provided for @notePhotoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a picture to make it cuter'**
+  String get notePhotoHint;
+
+  /// No description provided for @pickPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose photo'**
+  String get pickPhoto;
+
+  /// No description provided for @changePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Change photo'**
+  String get changePhoto;
+
+  /// No description provided for @removePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove photo'**
+  String get removePhoto;
+
+  /// No description provided for @photoTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'That photo is too large (max 600 KB). Try a smaller one.'**
+  String get photoTooLarge;
+
+  /// No description provided for @pickPhotoFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not pick the photo. Please try again.'**
+  String get pickPhotoFailed;
+
+  /// No description provided for @cloudSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud sync'**
+  String get cloudSync;
+
   /// No description provided for @loginTitle.
   ///
   /// In en, this message translates to:

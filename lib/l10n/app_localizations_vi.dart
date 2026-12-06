@@ -133,6 +133,66 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String get signInFailedTitle => 'Đăng nhập thất bại';
+
+  @override
+  String get signInCancelledTitle => 'Đã huỷ đăng nhập';
+
+  @override
+  String get signInCancelledBody => 'Bạn có thể thử lại bất cứ lúc nào.';
+
+  @override
+  String get tryAgain => 'Thử lại';
+
+  @override
+  String get cloudBadge => 'Đã kết nối Firebase';
+
+  @override
+  String get demoBadge => 'Chế độ demo';
+
+  @override
+  String get firebaseSetupTitle => 'Chưa cấu hình Firebase';
+
+  @override
+  String get cloudNotice =>
+      'Đã kết nối Firebase. Công việc của bạn đồng bộ giữa web và điện thoại theo thời gian thực.';
+
+  @override
+  String get firebaseSetupBody =>
+      'Chạy `flutterfire configure` trong thư mục dự án rồi khởi động lại app. Trong lúc đó TaskFlow chạy bằng bộ nhớ cục bộ.';
+
+  @override
+  String get noteSticker => 'Sticker';
+
+  @override
+  String get noteStickerHint => 'Chạm để dán sticker lên ghi chú';
+
+  @override
+  String get notePhoto => 'Ảnh';
+
+  @override
+  String get notePhotoHint => 'Thêm một tấm ảnh cho dễ thương';
+
+  @override
+  String get pickPhoto => 'Chọn ảnh';
+
+  @override
+  String get changePhoto => 'Đổi ảnh';
+
+  @override
+  String get removePhoto => 'Xoá ảnh';
+
+  @override
+  String get photoTooLarge =>
+      'Ảnh hơi nặng (tối đa 600 KB). Chọn ảnh nhỏ hơn nhé.';
+
+  @override
+  String get pickPhotoFailed => 'Không chọn được ảnh. Thử lại nhé.';
+
+  @override
+  String get cloudSync => 'Đồng bộ đám mây';
+
+  @override
   String get loginTitle => 'Hoàn thành việc, một cách nhẹ nhàng';
 
   @override

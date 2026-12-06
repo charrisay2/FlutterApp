@@ -6,7 +6,21 @@ import '../../domain/models/note.dart';
 
 class NotesViewModel extends Notifier<List<Note>> {
   @override
-  List<Note> build() => _sorted(ref.read(noteRepositoryProvider).readAll());
+  List<Note> build() {
+    final repository = ref.watch(noteRepositoryProvider);
+
+    var alive = true;
+    final subscription = repository.watch().listen((items) {
+      if (!alive) return;
+      state = _sorted(items);
+    });
+    ref.onDispose(() {
+      alive = false;
+      subscription.cancel();
+    });
+
+    return _sorted(repository.readAll());
+  }
 
   List<Note> _sorted(List<Note> notes) {
     final copy = [...notes];
@@ -35,6 +49,8 @@ class NotesViewModel extends Notifier<List<Note>> {
     String content = '',
     int colorValue = 0xFFFFEAA7,
     String? projectId,
+    String? stickerId,
+    String? imageData,
   }) async {
     final now = DateTime.now();
     final note = Note(
@@ -43,6 +59,8 @@ class NotesViewModel extends Notifier<List<Note>> {
       content: content,
       colorValue: colorValue,
       projectId: projectId,
+      stickerId: stickerId,
+      imageData: imageData,
       createdAt: now,
       updatedAt: now,
     );

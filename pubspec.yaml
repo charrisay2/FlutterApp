@@ -31,6 +31,15 @@ dependencies:
   # i18n
   intl: ">=0.19.0 <0.21.0"
 
+  # Backend: Firebase (Auth + Firestore) and Google Sign-In
+  firebase_core: ">=3.6.0 <5.0.0"
+  firebase_auth: ">=5.3.0 <7.0.0"
+  cloud_firestore: ">=5.4.0 <7.0.0"
+  google_sign_in: ">=6.2.1 <8.0.0"
+
+  # Photos attached to notes
+  image_picker: ">=1.1.0 <2.0.0"
+
 dev_dependencies:
   flutter_test:
     sdk: flutter

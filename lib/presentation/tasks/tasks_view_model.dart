@@ -72,8 +72,23 @@ class TasksState {
 /// ViewModel for tasks: owns the list and every mutation.
 class TasksViewModel extends Notifier<TasksState> {
   @override
-  TasksState build() =>
-      TasksState(all: ref.read(taskRepositoryProvider).readAll());
+  TasksState build() {
+    // `watch` (not `read`) so switching backend — e.g. signing in to Firebase —
+    // rebuilds this ViewModel against the new repository.
+    final repository = ref.watch(taskRepositoryProvider);
+
+    var alive = true;
+    final subscription = repository.watch().listen((items) {
+      if (!alive) return;
+      state = state.copyWith(all: items);
+    });
+    ref.onDispose(() {
+      alive = false;
+      subscription.cancel();
+    });
+
+    return TasksState(all: repository.readAll());
+  }
 
   void setFilter(TaskFilter filter) => state = state.copyWith(filter: filter);
 
